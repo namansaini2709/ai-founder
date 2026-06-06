@@ -1,0 +1,65 @@
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Startup {
+  id          String     @id @default(cuid())
+  name        String
+  description String
+  industry    String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  meetings    Meeting[]
+  decisions   Decision[]
+
+  @@map("startups")
+}
+
+model Meeting {
+  id            String     @id @default(cuid())
+  startupId     String
+  startup       Startup    @relation(fields: [startupId], references: [id], onDelete: Cascade)
+  meetingNumber Int
+  title         String
+  topic         String
+  summary       String?
+  createdAt     DateTime   @default(now())
+  messages      Message[]
+  decisions     Decision[]
+
+  @@map("meetings")
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  meetingId String
+  meeting   Meeting  @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  role      String   // "founder" | "agent" | "system"
+  agentName String?  // e.g., "CEO", "CTO", "CFO", "CMO", "Investor"
+  content   String
+  citations Json?    // JSON array of citation objects
+  createdAt DateTime @default(now())
+
+  @@map("messages")
+}
+
+model Decision {
+  id        String   @id @default(cuid())
+  startupId String
+  startup   Startup  @relation(fields: [startupId], references: [id], onDelete: Cascade)
+  meetingId String
+  meeting   Meeting  @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  category  String   // e.g. "pricing" | "product" | "hiring" | "marketing" | "fundraising" | "audience" | "business_model"
+  decision  String
+  rationale String?
+  status    String   @default("active") // "active" | "superseded"
+  keywords  Json     // JSON array of strings
+  createdAt DateTime @default(now())
+
+  @@map("decisions")
+}
