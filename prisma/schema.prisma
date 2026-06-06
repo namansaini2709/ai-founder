@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Startup {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  industry    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  meetings    Meeting[]
+  decisions   Decision[]
+}
+
+model Meeting {
+  id            String     @id @default(cuid())
+  startupId     String
+  meetingNumber Int
+  title         String
+  topic         String
+  summary       String?
+  createdAt     DateTime   @default(now())
+  startup       Startup    @relation(fields: [startupId], references: [id])
+  messages      Message[]
+  decisions     Decision[]
+}
+
+model Message {
+  id          String   @id @default(cuid())
+  meetingId   String
+  role        String   // 'founder', 'agent', 'system'
+  agentName   String?
+  content     String
+  citations   Json?    // Array of citation objects
+  createdAt   DateTime @default(now())
+  meeting     Meeting  @relation(fields: [meetingId], references: [id])
+}
+
+model Decision {
+  id        String   @id @default(cuid())
+  startupId String
+  meetingId String
+  category  String   // 'pricing', 'product', 'hiring', etc.
+  decision  String
+  rationale String?
+  status    String   @default("active") // 'active', 'superseded'
+  keywords  Json?    // Array of strings
+  createdAt DateTime @default(now())
+  startup   Startup  @relation(fields: [startupId], references: [id])
+  meeting   Meeting  @relation(fields: [meetingId], references: [id])
+}

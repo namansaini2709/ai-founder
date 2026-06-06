@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Boardroom | Strategic Chat</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-modal {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .conflict-glow {
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.15);
+        }
+        .status-glow {
+            box-shadow: 0 0 8px currentColor;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(195, 192, 255, 0.1);
+            border-radius: 10px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#ffb95f",
+                      "tertiary": "#4edea3",
+                      "on-error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "surface": "#0b1326",
+                      "surface-variant": "#2d3449",
+                      "on-secondary-container": "#5b3800",
+                      "tertiary-container": "#006e4b",
+                      "primary-container": "#4f46e5",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "primary": "#c3c0ff",
+                      "on-tertiary-fixed-variant": "#005236",
+                      "on-surface-variant": "#c7c4d8",
+                      "surface-container-highest": "#2d3449",
+                      "inverse-on-surface": "#283044",
+                      "secondary-container": "#ee9800",
+                      "background": "#0b1326",
+                      "on-tertiary-fixed": "#002113",
+                      "on-primary-fixed": "#0f0069",
+                      "surface-dim": "#0b1326",
+                      "on-primary-container": "#dad7ff",
+                      "on-surface": "#dae2fd",
+                      "error": "#ffb4ab",
+                      "inverse-surface": "#dae2fd",
+                      "surface-container-lowest": "#060e20",
+                      "surface-tint": "#c3c0ff",
+                      "tertiary-fixed-dim": "#4edea3",
+                      "outline": "#918fa1",
+                      "outline-variant": "#464555",
+                      "surface-container-low": "#131b2e",
+                      "on-secondary-fixed": "#2a1700",
+                      "on-secondary": "#472a00",
+                      "error-container": "#93000a",
+                      "on-error": "#690005",
+                      "surface-container": "#171f33",
+                      "surface-container-high": "#222a3d",
+                      "on-tertiary-container": "#67f4b7",
+                      "primary-fixed": "#e2dfff",
+                      "on-background": "#dae2fd",
+                      "secondary-fixed-dim": "#ffb95f",
+                      "on-primary": "#1d00a5",
+                      "on-tertiary": "#003824",
+                      "on-secondary-fixed-variant": "#653e00",
+                      "inverse-primary": "#4d44e3",
+                      "secondary-fixed": "#ffddb8",
+                      "surface-bright": "#31394d",
+                      "tertiary-fixed": "#6ffbbe"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "margin-desktop": "40px",
+                      "container-max": "1440px",
+                      "unit": "4px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "label-caps": ["Geist"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "mono-data": ["Geist"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "mono-data": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary/30">
+<!-- Top AppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface/60 backdrop-blur-xl border-b border-white/10">
+<div class="flex items-center gap-4">
+<button class="transition-all duration-200 active:scale-95 hover:bg-white/5 p-2 rounded-full">
+<span class="material-symbols-outlined text-primary" data-icon="grid_view">grid_view</span>
+</button>
+<h1 class="font-label-caps text-label-caps tracking-widest text-primary uppercase">AI Boardroom</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex flex-col items-end">
+<span class="font-label-caps text-[10px] text-primary/70">STRATEGIC COMMAND</span>
+<span class="font-mono-data text-[12px] text-tertiary">SYSTEM LIVE</span>
+</div>
+<img alt="Executive Profile" class="w-8 h-8 rounded-full border border-primary/20" data-alt="A professional headshot of a corporate executive in a high-tech boardroom setting. The person is dressed in a sharp dark suit, looking confident and focused. The background is a soft-focus digital dashboard displaying financial charts and global maps in deep blue and purple tones. The lighting is cinematic, highlighting the professional's features with a cool, sharp clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASPKRE4nkJH3Binry6uKAh1kMpyp5bC4XpTnYnXWOVgFBV72Vxa9xS5eXLNFYMztZzaP1DylYK8FH5ybW-XRwl8QqLPR0f54F5CMVfTNsDeZ2UipxQPGNCnbwfzYwXwJYlbE8HVLYQ-mayJJ8LRPVBorIf8jbkOxB2lkRpaEkiB23N1qe-6ZvRhLuCOmJ_Sp143XcmjObw38y3I8eG0A8wQH6cL1Tuvm7D3Rdn9ueARuRnC_HrzuSxRUmUsl8Dpf7O4wFxawUWarA"/>
+</div>
+</header>
+<main class="pt-16 pb-24 md:pb-0 min-h-screen flex">
+<!-- Desktop Sidebar -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-64px)] w-80 bg-surface-container-lowest/95 backdrop-blur-3xl border-r border-white/5 p-gutter sticky top-16">
+<div class="flex items-center gap-3 mb-8">
+<img alt="Founder Avatar" class="w-12 h-12 rounded-lg" data-alt="A professional minimalist avatar of a high-tier executive. The portrait is stylized with a digital grain effect, featuring Alexander Vance in a neutral grey environment. The color palette is dark navy and slate, maintaining a premium executive aesthetic. Soft volumetric lighting emphasizes a sophisticated, leadership-oriented persona." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHsYJmdqLWJrqQCwt1MBeaBUZCqlC0eJW31jO_dWUAndOIx2IffeoDY_PgDWsvnJ35KN8nJlu8WZJeKDC-WEe8hdHbFn0FO3nmI2LN5prs2sUR65a5mMYhyDRT6S-7VPcrEq7RQJlylNWL9fgf0vSK2uDCsFjn_p_rIXcjjulgGk78kA46jdTqxJalDJTVk7xZMI4cbk8LqK9kr6nSZTFeHa4_QECzJQmhf-a23_ncBGhtv0FusHZVbFxXDNCUY2J32nLn0YFZU0M"/>
+<div>
+<p class="font-headline-md text-primary text-[18px]">Alexander Vance</p>
+<p class="font-body-md text-on-surface-variant text-[12px]">Lead Strategist</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 p-3 transition-colors duration-200 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-md text-body-md">Executive Summary</span>
+</a>
+<a class="flex items-center gap-3 p-3 transition-colors duration-200 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-body-md text-body-md">Financial Health</span>
+</a>
+<a class="flex items-center gap-3 p-3 transition-colors duration-200 bg-primary-container text-on-primary-container font-bold rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-body-md text-body-md">Boardroom Chat</span>
+</a>
+<a class="flex items-center gap-3 p-3 transition-colors duration-200 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="public">public</span>
+<span class="font-body-md text-body-md">Market Sentiment</span>
+</a>
+<a class="flex items-center gap-3 p-3 transition-colors duration-200 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span class="font-body-md text-body-md">Board Governance</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-white/5">
+<div class="flex justify-between items-center mb-4">
+<span class="font-label-caps text-primary/60">ACTIVE AGENTS</span>
+<span class="text-[10px] bg-tertiary-container text-on-tertiary-container px-2 py-0.5 rounded-full">4 ONLINE</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary status-glow"></div>
+<span class="font-mono-data text-xs">CTO Agent</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary status-glow"></div>
+<span class="font-mono-data text-xs">CFO Agent</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Chat Area -->
+<section class="flex-1 flex flex-col max-w-5xl mx-auto w-full px-4 md:px-gutter">
+<!-- Collapsible Sub-header -->
+<div class="mt-4 glass-panel rounded-xl p-4 flex flex-wrap justify-between items-center gap-4">
+<div class="flex items-center gap-4">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="topic">topic</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Topic: Q3 Expansion</h2>
+<p class="font-body-md text-on-surface-variant text-sm">Strategic validation of EMEA market entry</p>
+</div>
+</div>
+<div class="flex items-center gap-4 px-4 py-2 bg-white/5 rounded-full border border-white/10">
+<span class="font-label-caps text-on-surface-variant">BOARD PRESENCE:</span>
+<span class="font-mono-data text-tertiary">4/5 ACTIVE</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-slate-700 border border-surface"></div>
+<div class="w-6 h-6 rounded-full bg-slate-600 border border-surface"></div>
+<div class="w-6 h-6 rounded-full bg-slate-500 border border-surface"></div>
+<div class="w-6 h-6 rounded-full bg-primary border border-surface flex items-center justify-center text-[8px]">AV</div>
+</div>
+</div>
+</div>
+<!-- Messages Stream -->
+<div class="flex-1 py-8 space-y-8 overflow-y-auto max-h-[calc(100vh-280px)]">
+<!-- Founder Message -->
+<div class="flex justify-end">
+<div class="max-w-[80%] flex flex-col items-end">
+<div class="bg-primary-container text-on-primary-container px-6 py-4 rounded-2xl rounded-tr-none shadow-lg">
+<p class="font-body-md">Analyze the latest revenue projections for the German market. Does it justify the increased burn rate proposed in the new roadmap?</p>
+</div>
+<span class="mt-2 font-mono-data text-[10px] text-on-surface-variant">10:42 AM • Alexander Vance</span>
+</div>
+</div>
+<!-- AI Agent Message -->
+<div class="flex justify-start">
+<div class="max-w-[85%] flex gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-variant border border-white/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="memory">memory</span>
+</div>
+<div class="flex flex-col gap-3">
+<div class="glass-panel px-6 py-4 rounded-2xl rounded-tl-none">
+<span class="font-label-caps text-[10px] text-primary mb-2 block">CTO AGENT</span>
+<p class="font-body-md text-on-surface">The technical infrastructure requirements for the German rollout involve a 22% increase in cloud expenditures. While the revenue forecast looks optimistic, there is a discrepancy in the historical data synchronization.</p>
+<!-- Citation Chips -->
+<div class="mt-4 flex flex-wrap gap-2">
+<div class="flex items-center gap-1.5 px-2 py-1 bg-white/5 border border-white/10 rounded-md">
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="description">description</span>
+<span class="font-mono-data text-[11px] text-on-surface-variant">Meeting #05</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 bg-white/5 border border-white/10 rounded-md">
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="cloud_done">cloud_done</span>
+<span class="font-mono-data text-[11px] text-on-surface-variant">AWS Forecast Q3</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Conflict Alert Card -->
+<div class="flex justify-center px-4">
+<div class="max-w-2xl w-full glass-modal border-secondary/50 conflict-glow rounded-xl p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl text-secondary" data-icon="warning">warning</span>
+</div>
+<div class="flex items-start gap-4 mb-4">
+<div class="p-2 bg-secondary/20 rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="crisis_alert">crisis_alert</span>
+</div>
+<div>
+<h3 class="font-headline-md text-[18px] text-secondary">Conflict Detected</h3>
+<p class="font-body-md text-on-surface mt-1">Revenue projections in <span class="text-secondary font-semibold">Meeting #12</span> conflict with current burn rate targets.</p>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-white/10">
+<h4 class="font-label-caps text-[11px] text-on-surface-variant mb-3">CITATIONS &amp; EVIDENCE</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<div class="p-3 bg-white/5 rounded-lg border border-white/5">
+<div class="flex justify-between items-start mb-2">
+<span class="font-mono-data text-[12px] text-primary">Source A</span>
+<span class="text-[10px] text-on-surface-variant">08/12/2023</span>
+</div>
+<p class="text-[13px] text-on-surface-variant">Projected growth: 4.2x (Aggressive scenario from Meeting #12).</p>
+</div>
+<div class="p-3 bg-white/5 rounded-lg border border-white/5">
+<div class="flex justify-between items-start mb-2">
+<span class="font-mono-data text-[12px] text-error">Source B</span>
+<span class="text-[10px] text-on-surface-variant">Current</span>
+</div>
+<p class="text-[13px] text-on-surface-variant">Internal Burn Rate Audit: Max allowable variance is 1.8x growth support.</p>
+</div>
+</div>
+</div>
+<div class="mt-6 flex gap-3">
+<button class="flex-1 py-2 bg-secondary text-on-secondary-container font-semibold rounded-lg text-sm hover:brightness-110 transition-all">Reconcile Strategy</button>
+<button class="px-4 py-2 border border-white/20 text-on-surface rounded-lg text-sm hover:bg-white/5 transition-all">Ignore Alert</button>
+</div>
+</div>
+</div>
+<!-- CFO AI Agent Message -->
+<div class="flex justify-start">
+<div class="max-w-[85%] flex gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-variant border border-white/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary" data-icon="payments">payments</span>
+</div>
+<div class="flex flex-col gap-3">
+<div class="glass-panel px-6 py-4 rounded-2xl rounded-tl-none">
+<span class="font-label-caps text-[10px] text-secondary mb-2 block">CFO AGENT</span>
+<p class="font-body-md text-on-surface">Confirming the conflict alert. If we maintain the current burn without achieving the Tier 1 revenue milestone within 45 days, our runway decreases to 7 months. I suggest a phased hiring plan for the Berlin office.</p>
+<div class="mt-4 flex flex-wrap gap-2">
+<div class="flex items-center gap-1.5 px-2 py-1 bg-white/5 border border-white/10 rounded-md">
+<span class="material-symbols-outlined text-[14px] text-secondary" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-mono-data text-[11px] text-on-surface-variant">Q3 Budget Sheet</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Chat Input Area -->
+<div class="mt-auto mb-6">
+<div class="glass-panel p-4 rounded-2xl flex items-end gap-3 border-white/20 shadow-2xl">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="attach_file">attach_file</span>
+</button>
+<div class="flex-1 relative">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-on-surface-variant resize-none py-2" placeholder="Instruct the Boardroom..." rows="1"></textarea>
+</div>
+<button class="p-3 bg-primary text-on-primary rounded-xl hover:scale-105 active:scale-95 transition-all flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+<div class="flex gap-4 mt-3 px-2">
+<button class="text-[11px] font-mono-data text-on-surface-variant hover:text-primary transition-colors">RUN SCENARIO TEST</button>
+<button class="text-[11px] font-mono-data text-on-surface-variant hover:text-primary transition-colors">GENERATE SUMMARY</button>
+<button class="text-[11px] font-mono-data text-on-surface-variant hover:text-primary transition-colors">ADD EXTERNAL ADVISOR</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile pb-safe h-20 bg-surface/80 backdrop-blur-2xl border-t border-white/10 rounded-t-xl shadow-2xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-transform duration-300 ease-out active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps mt-1">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container/20 text-primary rounded-xl px-4 py-1 transition-transform duration-300 ease-out active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="forum" style="font-variation-settings: 'FILL' 1;">forum</span>
+<span class="font-label-caps text-label-caps mt-1">Boardroom</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-transform duration-300 ease-out active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span class="font-label-caps text-label-caps mt-1">Memory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-transform duration-300 ease-out active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-label-caps text-label-caps mt-1">Strategy</span>
+</a>
+</nav>
+<script>
+        // Simple auto-expand for textarea
+        const textarea = document.querySelector('textarea');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+            if (this.scrollHeight > 200) {
+                this.style.overflowY = 'scroll';
+            } else {
+                this.style.overflowY = 'hidden';
+            }
+        });
+
+        // Atmospheric parallax on cards (subtle)
+        document.querySelectorAll('.glass-panel').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>

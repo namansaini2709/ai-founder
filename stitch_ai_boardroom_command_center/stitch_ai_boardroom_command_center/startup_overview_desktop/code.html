@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stellar Dynamics | AI Boardroom</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Geist:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-panel-heavy {
+            background: rgba(11, 19, 38, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .status-glow-primary {
+            box-shadow: 0 0 8px rgba(195, 192, 255, 0.5);
+        }
+        .status-glow-success {
+            box-shadow: 0 0 8px rgba(78, 222, 163, 0.5);
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(145, 143, 161, 0.3);
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#ffddb8",
+                      "surface-container-highest": "#2d3449",
+                      "on-tertiary-fixed": "#002113",
+                      "surface-dim": "#0b1326",
+                      "tertiary-fixed-dim": "#4edea3",
+                      "surface-container": "#171f33",
+                      "on-surface-variant": "#c7c4d8",
+                      "primary-fixed": "#e2dfff",
+                      "on-secondary": "#472a00",
+                      "inverse-on-surface": "#283044",
+                      "outline": "#918fa1",
+                      "surface-variant": "#2d3449",
+                      "surface-container-lowest": "#060e20",
+                      "surface-container-low": "#131b2e",
+                      "error-container": "#93000a",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "on-primary-container": "#dad7ff",
+                      "surface": "#0b1326",
+                      "inverse-surface": "#dae2fd",
+                      "surface-tint": "#c3c0ff",
+                      "on-secondary-container": "#5b3800",
+                      "on-tertiary": "#003824",
+                      "on-tertiary-fixed-variant": "#005236",
+                      "on-error-container": "#ffdad6",
+                      "error": "#ffb4ab",
+                      "on-surface": "#dae2fd",
+                      "secondary-container": "#ee9800",
+                      "tertiary-fixed": "#6ffbbe",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "primary-container": "#4f46e5",
+                      "on-background": "#dae2fd",
+                      "on-secondary-fixed-variant": "#653e00",
+                      "on-primary": "#1d00a5",
+                      "tertiary-container": "#006e4b",
+                      "secondary": "#ffb95f",
+                      "inverse-primary": "#4d44e3",
+                      "tertiary": "#4edea3",
+                      "background": "#0b1326",
+                      "outline-variant": "#464555",
+                      "on-error": "#690005",
+                      "secondary-fixed-dim": "#ffb95f",
+                      "on-tertiary-container": "#67f4b7",
+                      "surface-container-high": "#222a3d",
+                      "on-secondary-fixed": "#2a1700",
+                      "surface-bright": "#31394d",
+                      "on-primary-fixed": "#0f0069",
+                      "primary": "#c3c0ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "container-max": "1440px",
+                      "margin-desktop": "40px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "label-caps": ["Geist"],
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "mono-data": ["Geist"],
+                      "display-lg": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "mono-data": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-none">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary transition-all duration-200 active:scale-95 hover:bg-white/5 p-2 rounded-lg">grid_view</button>
+<h1 class="font-label-caps text-label-caps tracking-widest text-primary uppercase">AI Boardroom</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="font-label-caps text-label-caps text-primary" href="#">Overview</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">Boardroom</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">Memory</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">Strategy</a>
+</nav>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container overflow-hidden ring-1 ring-white/20">
+<img alt="Avatar" data-alt="A professional headshot of a corporate executive with sharp features, styled in a minimalist digital art form. The lighting is dramatic with cool blue and deep indigo shadows, reflecting a high-tech boardroom atmosphere. The background is a blurred digital workspace with subtle data visualizations. The aesthetic is clean, modern, and authoritative." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu7LQCHjfG3ATA5Z44ugnsZgWE08iNT9nQHvag1pZlSxlriE2ex39--Hj6cU4zkj2mdFff5XKAYd7YKQlRS0uw_jDHqgVcgJFepo56kSTN37R7qZrxUroYwKu5Li1jS8Uvwnb-yqXr4zjS-w9lRCB5i6g9TD1TiiKHMp2srSmufc5zTrSRoRxXcHECR63V33ohyxb-GNAU43Nflwft2jbmHkfVUpoREp6hh7IbHXnLvu28Agsw9dULqUJUDx6HFD2qD2yAco8Kz-A"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-16 h-full overflow-hidden">
+<!-- NavigationDrawer -->
+<aside class="hidden lg:flex flex-col h-full w-80 bg-surface-container-lowest/95 backdrop-blur-3xl border-r border-white/5 p-gutter shadow-2xl shrink-0">
+<div class="flex items-center gap-4 mb-10">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center border border-white/10 overflow-hidden">
+<img alt="Logo" data-alt="A sophisticated geometric logo for a tech startup, featuring abstract interstellar shapes and crystalline structures. The color palette uses deep navy and vibrant indigo gradients. The design is presented against a dark, textured background that suggests advanced space technology and strategic depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoAcs543nCFH7u-RpdsRZljKrByu2U94s0ROmQLbe713YhSZuPP7ka57-AS8Y6JAwwibmBdB9dRPlERyasctWATQVrVd_GGXHunXFUlJbiBulgx9i2Xd97p9mYntVgBGYcutf6gf250w_Z0RacCoGZpICgYPpZxi-ai0sV1kMmG5PfocLYK_jAXBAFZrIfaO2Tn-IOO8hzp1hnlaJgznaJt22TfXTtmVB7ZSC4-LFHAFCJlk6DwaodVcYGjdaO_pbjoQ8fiMVY2DA"/>
+</div>
+<div>
+<h2 class="font-body-md text-body-md font-bold text-on-surface">Alexander Vance</h2>
+<p class="text-[12px] text-on-surface-variant uppercase tracking-tighter">Lead Strategist • Tier III</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container font-bold rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="font-body-md text-body-md">Executive Summary</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant/50 hover:text-on-surface rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-body-md text-body-md">Financial Health</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant/50 hover:text-on-surface rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">memory</span>
+<span class="font-body-md text-body-md">Tech Roadmap</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant/50 hover:text-on-surface rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">public</span>
+<span class="font-body-md text-body-md">Market Sentiment</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant/50 hover:text-on-surface rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+<span class="font-body-md text-body-md">Board Governance</span>
+</a>
+</nav>
+<div class="mt-auto pt-gutter border-t border-white/5">
+<div class="glass-panel p-4 rounded-xl">
+<p class="font-label-caps text-label-caps text-tertiary mb-2 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary status-glow-success"></span>
+                        AI COMPLIANCE CHECK
+                    </p>
+<p class="text-[12px] text-on-surface-variant leading-relaxed">System operating within Tier 1 safety parameters. All governance tokens validated.</p>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto bg-background p-margin-desktop space-y-gutter">
+<!-- Header Section -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-2 tracking-tight">Stellar Dynamics</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Real-time governance dashboard and strategic forecasting cockpit.</p>
+</div>
+<div class="flex gap-3">
+<span class="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/30 rounded-full font-mono-data text-mono-data text-primary">
+<span class="w-2 h-2 rounded-full bg-primary status-glow-primary animate-pulse"></span>
+                        AI ACTIVE
+                    </span>
+<span class="inline-flex items-center gap-2 px-3 py-1 bg-tertiary/10 border border-tertiary/30 rounded-full font-mono-data text-mono-data text-tertiary">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+                        COMPLIANT
+                    </span>
+</div>
+</section>
+<!-- Board Members Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter">
+<!-- CEO Card -->
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center text-center transition-all duration-300 hover:border-primary/50 group">
+<div class="relative mb-4">
+<div class="w-20 h-20 rounded-full ring-2 ring-primary/20 ring-offset-4 ring-offset-background p-1 group-hover:ring-primary/50 transition-all">
+<img alt="CEO" class="rounded-full bg-surface-container" data-alt="A portrait of a visionary female tech CEO, exuding confidence and strategic intelligence. She is set against a dark background with sharp, architectural lighting. The color palette features deep blues and charcoal grays, creating a premium, high-stakes leadership mood. Her expression is focused and determined." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxmnx20xXypAFp7QfHYYb0gm_Isu2QQkOpcuKUkljer57H0VhmNFyrdf-egRwUfKwf7xT7r4iVbTd_4tsCwre-LquSkvHV6YWBt2Kb1f3FsSCSYPfN3YZ0whXLinVW9ME-Sad3IrEdtEdFzgefNF9GSUJomj6ceQ6Sl_bYtMiTOj5QqSULEnmgdehcR_0QqJblofAYma4-7AzCkZltv8tJIMcquLepiRKOxJYsq3pveJc_TiJddXEU2cPhdXe_EuH40bLenCy6520"/>
+</div>
+<span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-tertiary border-2 border-background status-glow-success"></span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Elena Solari</h3>
+<p class="font-label-caps text-label-caps text-primary uppercase mb-4">Chief Executive</p>
+<div class="w-full bg-surface-container-highest rounded-full h-1 mb-1">
+<div class="bg-primary h-1 rounded-full" style="width: 98%"></div>
+</div>
+<p class="font-mono-data text-mono-data text-on-surface-variant">98% Alignment</p>
+</div>
+<!-- CTO Card -->
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center text-center transition-all duration-300 hover:border-primary/50">
+<div class="relative mb-4">
+<div class="w-20 h-20 rounded-full ring-2 ring-primary/20 ring-offset-4 ring-offset-background p-1">
+<img alt="CTO" class="rounded-full bg-surface-container" data-alt="A detailed portrait of a middle-aged male CTO, with a focused and technical demeanor. The lighting is cool-toned, casting soft shadows that emphasize a workspace filled with subtle holographic interfaces in the background. The aesthetic is futuristic and analytical, emphasizing a deep connection with technology and innovation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQBSfcaKfGd5ipeMKziYRoG1_aOD_J_qvX-NH1B7UzE4ffakgXAYupOH4tAYRnjV1Jy5lvYGwcWWp2iqcX8ThM6AcMhEOPWU-wTi4r_AldSycxQwDBtFKWC22l_xxUG9pUXiP3-bJ1vrBXeT-nxx616SqYAHI45vfVWtQ2dbC-XoROAwg9JjhggQZjXCnMih1hUG9fdBUyyOVIn4S9Zsbws67xXizd9bAeOF1t7Efe4xyijs84AfVykBe1y_41IgN8m4DpvNO0yy8"/>
+</div>
+<span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-tertiary border-2 border-background status-glow-success"></span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Marcus Chen</h3>
+<p class="font-label-caps text-label-caps text-primary uppercase mb-4">Tech Officer</p>
+<div class="w-full bg-surface-container-highest rounded-full h-1 mb-1">
+<div class="bg-primary h-1 rounded-full" style="width: 94%"></div>
+</div>
+<p class="font-mono-data text-mono-data text-on-surface-variant">94% Alignment</p>
+</div>
+<!-- CFO Card -->
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center text-center transition-all duration-300 hover:border-primary/50">
+<div class="relative mb-4">
+<div class="w-20 h-20 rounded-full ring-2 ring-primary/20 ring-offset-4 ring-offset-background p-1">
+<img alt="CFO" class="rounded-full bg-surface-container" data-alt="A portrait of a distinguished male CFO in a sharp suit, projecting fiscal authority and precision. The background is a minimalist, dark boardroom with reflective glass surfaces. The lighting is precise, highlighting facial features and creating a mood of serious financial stewardship. The overall aesthetic is elegant and corporate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFnC2ggXCvuLfZglAs5BesMXw9Xt04Zbz6WtBgC-UlGYrD9WwBS1Rz61v3DSRyWlbkmnuDyqZuzGezCk-mKi63Uzp5dPEoOozI5U2qnZVm0Qn3TLaHZ6D2n-mHU9JImqh6jRvUOu0aJhs0QV8xpj6kw3_2ip1nlurn1leB3wgVNSo-u8lVoeq3PgRARSUlipuC7nE1Ekj08tC9YRJ0A2Ft6cGmu_oIbNAT7IyYjbIF4opjaVpgJC51-yFV3-XQvdT1gwdgE7WYKt0"/>
+</div>
+<span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-secondary border-2 border-background shadow-lg shadow-secondary/20"></span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Sarah Voss</h3>
+<p class="font-label-caps text-label-caps text-primary uppercase mb-4">Finance Officer</p>
+<div class="w-full bg-surface-container-highest rounded-full h-1 mb-1">
+<div class="bg-secondary h-1 rounded-full" style="width: 82%"></div>
+</div>
+<p class="font-mono-data text-mono-data text-on-surface-variant">82% Alignment</p>
+</div>
+<!-- CMO Card -->
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center text-center transition-all duration-300 hover:border-primary/50">
+<div class="relative mb-4">
+<div class="w-20 h-20 rounded-full ring-2 ring-primary/20 ring-offset-4 ring-offset-background p-1">
+<img alt="CMO" class="rounded-full bg-surface-container" data-alt="A portrait of a creative and dynamic female CMO, captured in a setting that suggests modern marketing and brand strategy. The atmosphere is vibrant yet professional, with soft glowing neon accents in the background that contrast with the deep navy palette of the interface. Her expression is energetic and visionary." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLfLdxYZmUAOVfakrY1oW6xTPIfS1ogpxXlM_g5J-3xj9s7oiNgUiXI4OZ2mzfRT8ZCkw4q-xQSDafFJKyS0nbgh3E_zgXmtQ_IvIN9t4TVLPk08oMC0g4j2ceIDzFmYJwzjYJ8oo7tLv4rGEw18Whq3SeBdD_-HeF4qHQV-jX2v2FsGES_ohsk6vdi0gbUx4i8MFFXhvymKh_-IkxppXPOS2GU-hdUjU4onSggBoE21CCVo5RfSjN2sX9U4qlQKFlwuNMIgS6Ilg"/>
+</div>
+<span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-tertiary border-2 border-background status-glow-success"></span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Julian Banks</h3>
+<p class="font-label-caps text-label-caps text-primary uppercase mb-4">Marketing Officer</p>
+<div class="w-full bg-surface-container-highest rounded-full h-1 mb-1">
+<div class="bg-primary h-1 rounded-full" style="width: 89%"></div>
+</div>
+<p class="font-mono-data text-mono-data text-on-surface-variant">89% Alignment</p>
+</div>
+<!-- Investor Card -->
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center text-center transition-all duration-300 hover:border-primary/50">
+<div class="relative mb-4">
+<div class="w-20 h-20 rounded-full ring-2 ring-primary/20 ring-offset-4 ring-offset-background p-1">
+<img alt="Investor" class="rounded-full bg-surface-container" data-alt="A portrait of a seasoned venture capital investor, with a calm and analytical expression. The environment is a high-end, dark-toned workspace with a hint of a city skyline at dusk in the background. The lighting is warm yet sophisticated, emphasizing a mood of long-term strategic investment and global perspective." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8ohbki6XXmJA1tJo8UGY-WFHENrCy4jfPLOwkhbowELd1mb53xoo_0lCvan2kO9g2pzO748Qkt-V4Wuq8Zsp3keRjn0VHEDNtasNA5DVKNNZ41aVQ8LJICC-uKOJdH_557CUbgQJhqzmQqoj22SBHo2bNI9chtq85UgCvDFfSduxckKb9R3pwr_vxR1TcxwAhnwCwge2o9m0zVrFxVgYFQDw1zxgHWCh_keVnLC5knydYg2htFfrNh19APLvqTSByIfD3awZ3jlw"/>
+</div>
+<span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-tertiary border-2 border-background status-glow-success"></span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Vance Sterling</h3>
+<p class="font-label-caps text-label-caps text-primary uppercase mb-4">Lead Investor</p>
+<div class="w-full bg-surface-container-highest rounded-full h-1 mb-1">
+<div class="bg-primary h-1 rounded-full" style="width: 95%"></div>
+</div>
+<p class="font-mono-data text-mono-data text-on-surface-variant">95% Alignment</p>
+</div>
+</section>
+<!-- Main Stage: Strategic Memory -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter pb-20">
+<div class="lg:col-span-2 space-y-gutter">
+<div class="glass-panel-heavy p-8 rounded-2xl">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Strategic Memory</h3>
+<p class="text-on-surface-variant">Historical decision ledger and logic tracing.</p>
+</div>
+<button class="material-symbols-outlined text-primary hover:bg-primary/10 p-2 rounded-full transition-colors">history</button>
+</div>
+<div class="relative ml-4 space-y-12 before:absolute before:left-[11px] before:top-2 before:bottom-0 before:w-px before:bg-white/10">
+<!-- Timeline Item 1 -->
+<div class="relative pl-12 group">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-background border-2 border-primary status-glow-primary z-10 transition-transform group-hover:scale-125"></div>
+<div class="flex items-center gap-4 mb-2">
+<span class="font-mono-data text-mono-data text-primary px-2 py-0.5 bg-primary/10 rounded border border-primary/20">MEETING #402</span>
+<span class="font-label-caps text-label-caps text-tertiary uppercase tracking-wider">Tech Roadmap</span>
+<span class="text-on-surface-variant text-[12px]">Oct 24, 2023</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2">Expansion of Quantum Compute Cluster</h4>
+<p class="text-on-surface-variant leading-relaxed">Unanimous approval to reallocate $4.2M from secondary R&amp;D to the Nebula cluster expansion. Reasoning based on AI-projected 14% increase in processing latency if deferred.</p>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-12 group">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-background border-2 border-secondary z-10 transition-transform group-hover:scale-125 shadow-lg shadow-secondary/10"></div>
+<div class="flex items-center gap-4 mb-2">
+<span class="font-mono-data text-mono-data text-secondary px-2 py-0.5 bg-secondary/10 rounded border border-secondary/20">MEETING #398</span>
+<span class="font-label-caps text-label-caps text-tertiary uppercase tracking-wider">Financing</span>
+<span class="text-on-surface-variant text-[12px]">Oct 12, 2023</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2">Series D Tranche B Finalization</h4>
+<p class="text-on-surface-variant leading-relaxed">Closed funding round with Sovereign Trust. Terms adjusted to include 2 additional board seats. CFO Sarah Voss requested a deep audit of the liquidity clause before signing.</p>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-12 group">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-background border-2 border-tertiary z-10 transition-transform group-hover:scale-125 status-glow-success"></div>
+<div class="flex items-center gap-4 mb-2">
+<span class="font-mono-data text-mono-data text-tertiary px-2 py-0.5 bg-tertiary/10 rounded border border-tertiary/20">MEETING #395</span>
+<span class="font-label-caps text-label-caps text-tertiary uppercase tracking-wider">Governance</span>
+<span class="text-on-surface-variant text-[12px]">Oct 01, 2023</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2">AI Ethics Policy V2 Deployment</h4>
+<p class="text-on-surface-variant leading-relaxed">Migration to the 'Silent Advisor' protocol for real-time risk mitigation. Established the 3-second 'Human Intercept' window for critical financial transactions.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Panel: Stats & Insights -->
+<div class="space-y-gutter">
+<div class="glass-panel p-6 rounded-2xl">
+<h3 class="font-label-caps text-label-caps text-primary uppercase mb-6 tracking-widest">Market Sentiment</h3>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-on-surface-variant">Global Institutional Trust</span>
+<span class="font-mono-data text-mono-data text-on-surface">88%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-full" style="width: 88%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-on-surface-variant">Sector Innovation Index</span>
+<span class="font-mono-data text-mono-data text-on-surface">94%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-tertiary h-full" style="width: 94%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-on-surface-variant">Regulatory Risk Exposure</span>
+<span class="font-mono-data text-mono-data text-error">12%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-error h-full" style="width: 12%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-2xl relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+<h3 class="font-label-caps text-label-caps text-primary uppercase mb-4 tracking-widest">Active Alerts</h3>
+<div class="p-4 border border-secondary/30 bg-secondary/5 rounded-xl">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-secondary">warning</span>
+<span class="font-headline-md text-[18px] text-secondary">Conflict Detected</span>
+</div>
+<p class="text-[14px] text-on-surface-variant mb-4">Board alignment on Series D tranche has dipped below critical threshold (70%). Strategic intervention recommended.</p>
+<button class="w-full py-2 bg-secondary/20 hover:bg-secondary/30 text-secondary border border-secondary/40 rounded-lg font-label-caps text-label-caps transition-all active:scale-95">RECONCILE</button>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-2xl">
+<h3 class="font-label-caps text-label-caps text-primary uppercase mb-4 tracking-widest">Board Velocity</h3>
+<div class="flex items-center justify-center py-4">
+<div class="relative w-32 h-32">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-highest" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-primary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="109.3" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-[28px] font-bold text-on-surface">70%</span>
+<span class="text-[10px] text-on-surface-variant uppercase">Efficiency</span>
+</div>
+</div>
+</div>
+<p class="text-center text-[12px] text-on-surface-variant italic">Decision cycle time decreased by 12h this month.</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile pb-safe h-20 bg-surface/80 backdrop-blur-2xl border-t border-white/10 shadow-2xl">
+<button class="flex flex-col items-center justify-center bg-primary-container/20 text-primary rounded-xl px-4 py-1 transition-transform duration-300 ease-out active:scale-90">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps mt-1">Overview</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-transform duration-300 ease-out active:scale-90">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-label-caps text-label-caps mt-1">Boardroom</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-transform duration-300 ease-out active:scale-90">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="font-label-caps text-label-caps mt-1">Memory</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-transform duration-300 ease-out active:scale-90">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label-caps text-label-caps mt-1">Strategy</span>
+</button>
+</nav>
+<script>
+        // Micro-interaction for timeline items
+        document.querySelectorAll('.group').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                const icon = item.querySelector('.z-10');
+                if (icon) icon.style.transform = 'scale(1.2)';
+            });
+            item.addEventListener('mouseleave', () => {
+                const icon = item.querySelector('.z-10');
+                if (icon) icon.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>
